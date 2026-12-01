@@ -2,6 +2,7 @@
 
 const fs = require("node:fs");
 const { FORMATS, isUnsigned } = require("./isa");
+const { encodeInstruction, describeBytes } = require("./binary");
 
 function translateInstruction(instruction, index) {
   const label = `Instruction ${index + 1}`;
@@ -38,13 +39,23 @@ function describeFields({ format, operands }) {
 
 function main(args) {
   const [sourcePath, outputPath, flag] = args;
+  const flags = ["--test", "--fields"];
   if (!sourcePath || !outputPath || args.length > 3
-      || (flag !== undefined && flag !== "--test")) {
-    throw new Error("Usage: node src/assembler.js SOURCE OUTPUT [--test]");
+      || (flag !== undefined && !flags.includes(flag))) {
+    throw new Error(
+      "Usage: node src/assembler.js SOURCE OUTPUT [--test|--fields]",
+    );
   }
   const program = translate(JSON.parse(fs.readFileSync(sourcePath, "utf8")));
-  if (flag === "--test") {
+  if (flag === "--fields") {
     program.forEach((instruction) => console.log(describeFields(instruction)));
+    return;
+  }
+  const encoded = program.map(encodeInstruction);
+  fs.writeFileSync(outputPath, Buffer.concat(encoded));
+  console.log(`Instructions: ${program.length}`);
+  if (flag === "--test") {
+    encoded.forEach((bytes) => console.log(describeBytes(bytes)));
   }
 }
 

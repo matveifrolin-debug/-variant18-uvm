@@ -28,6 +28,20 @@
 `describeFields` выводит поля A, B, C и D в порядке из методички.
 
 ```powershell
-node src/assembler.js tests/specification.json specification.bin --test
+node src/assembler.js tests/specification.json specification.bin --fields
 node --test tests/assembler.test.js
+```
+
+Флаг `--fields` показывает результат этапа 1 без создания бинарного файла.
+В первом коммите для этой проверки использован флаг `--test` по методичке.
+
+## Этап 2
+
+`encodeInstruction` из `src/binary.js` укладывает поля на их битовые
+позиции. Младший байт записывается первым. Ассемблер сохраняет байты
+в указанный файл и показывает количество команд. Флаг `--test` печатает
+байты каждой команды. Всего в проверочном файле 4 команды и 22 байта.
+
+```powershell
+node src/assembler.js tests/specification.json specification.bin --test
 ```
