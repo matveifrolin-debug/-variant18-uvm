@@ -1,0 +1,12 @@
+{
+  "program": [
+    { "op": "load", "address": 90, "value": 100 },
+    { "op": "load", "address": 91, "value": 110 },
+    { "op": "read", "offset": 0, "base": 90, "dest": 93 },
+    { "op": "write", "src": 93, "offset": 0, "base": 91 },
+    { "op": "read", "offset": 1, "base": 90, "dest": 93 },
+    { "op": "write", "src": 93, "offset": 1, "base": 91 },
+    { "op": "read", "offset": 2, "base": 90, "dest": 93 },
+    { "op": "write", "src": 93, "offset": 2, "base": 91 }
+  ]
+}
