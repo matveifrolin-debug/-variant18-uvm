@@ -1,0 +1,8 @@
+{
+  "program": [
+    { "op": "load", "address": 896, "value": 38 },
+    { "op": "read", "offset": 395, "base": 815, "dest": 152 },
+    { "op": "write", "src": 791, "offset": 477, "base": 873 },
+    { "op": "sqrt", "pointer": 583, "dest": 363 }
+  ]
+}
