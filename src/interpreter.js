@@ -80,10 +80,14 @@ function parseAddress(text) {
 }
 
 function main(args) {
+  const REQUIRED_ARGUMENT_COUNT = 4;
+  const ARGUMENT_COUNT_WITH_INPUT = 6;
   const [binary, output, first, last, flag, inputPath] = args;
   const usage = "node src/interpreter.js BIN DUMP START END [--input FILE]";
-  if ((args.length !== 4 && args.length !== 6)
-      || (args.length === 6 && (flag !== "--input" || !inputPath))) {
+  if ((args.length !== REQUIRED_ARGUMENT_COUNT
+      && args.length !== ARGUMENT_COUNT_WITH_INPUT)
+      || (args.length === ARGUMENT_COUNT_WITH_INPUT
+          && (flag !== "--input" || !inputPath))) {
     throw new Error(`Usage: ${usage}`);
   }
   const start = parseAddress(first);

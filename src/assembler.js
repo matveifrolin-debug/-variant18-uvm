@@ -38,9 +38,10 @@ function describeFields({ format, operands }) {
 }
 
 function main(args) {
+  const MAX_ARGUMENT_COUNT = 3;
   const [sourcePath, outputPath, flag] = args;
   const flags = ["--test", "--fields"];
-  if (!sourcePath || !outputPath || args.length > 3
+  if (!sourcePath || !outputPath || args.length > MAX_ARGUMENT_COUNT
       || (flag !== undefined && !flags.includes(flag))) {
     throw new Error(
       "Usage: node src/assembler.js SOURCE OUTPUT [--test|--fields]",
